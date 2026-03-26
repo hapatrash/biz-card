@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #fef7ee 0%, #f5e6d3 50%, #ede0d4 100%);
+      font-family: "Averia Serif Libre", serif;
+      overflow: hidden;
+    }
+
+    /* Subtle background pattern */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: radial-gradient(circle at 20% 80%, rgba(210, 180, 140, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(139, 119, 101, 0.06) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .card-container {
+      perspective: 1200px;
+      cursor: pointer;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card {
+      width: 340px;
+      height: 200px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+                  box-shadow 0.4s ease,
+                  scale 0.3s ease;
+      transform-origin: center center;
+    }
+
+    .card-container:hover .card:not(.flipped) {
+      transform: rotateX(-5deg) rotateY(5deg) scale(1.03) translateY(-8px);
+      box-shadow: 0 25px 50px -12px rgba(101, 67, 33, 0.25),
+                  0 0 0 1px rgba(101, 67, 33, 0.05);
+    }
+
+    .card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      box-shadow: 0 10px 40px -10px rgba(101, 67, 33, 0.2),
+                  0 0 0 1px rgba(101, 67, 33, 0.04);
+    }
+
+    /* Front of card */
+    .card-front {
+      background: linear-gradient(160deg, #ffffff 0%, #faf6f1 100%);
+      color: #4a3728;
+    }
+
+    .card-front h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .card-front p {
+      font-size: 0.875rem;
+      color: #7d6b5a;
+      margin-top: 4px;
+    }
+
+    /* Back of card */
+    .card-back {
+      background: linear-gradient(160deg, #4a3728 0%, #3d2e22 100%);
+      color: #fef7ee;
+      transform: rotateY(180deg);
+    }
+
+    .card-back .contact {
+      text-align: center;
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    .card-back .contact a {
+      color: #e8d5c4;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .card-back .contact a:hover {
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="card-container">
+    <div class="card" id="card">
+      <div class="card-face card-front">
+        <h1>alex sola-guinto</h1>
+        <p>vibe sourcing @ cursor</p>
+      </div>
+      <div class="card-face card-back">
+        <div class="contact">
+          <p><a href="mailto:asolaguinto@cursor.com">asolaguinto@</a></p>
+          <p><a href="https://www.linkedin.com/in/asolaguinto/" target="_blank" rel="noopener">connect</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const card = document.getElementById("card");
+
+    card.addEventListener("click", (e) => {
+      // Don't flip if user clicked a link on the back
+      if (e.target.closest("a")) return;
+      card.classList.toggle("flipped");
+    });
+  </script>
+</body>
+</html>
